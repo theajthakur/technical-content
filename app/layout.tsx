@@ -13,8 +13,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TCM Technical Content Manager",
-  description: "Manage and view technical content for Web Dev, DSA, and Q&A.",
+  title: {
+    default: "TCM Technical Content Manager",
+    template: "%s | TCM Technical Content Manager",
+  },
+  description: "Your centralized platform for Web Development, Data Structures & Algorithms, and Q&A content.",
+  icons: {
+    icon: "/favicon.ico",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://fetch-ui.vercel.app", // Placeholder URL
+    title: "TCM Technical Content Manager",
+    description: "Master Web Dev, DSA, and more with our curated technical content.",
+    siteName: "TCM Technical Content Manager",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TCM Technical Content Manager",
+    description: "Master Web Dev, DSA, and more with our curated technical content.",
+  },
 };
 
 export default function RootLayout({
