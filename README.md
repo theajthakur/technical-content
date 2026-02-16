@@ -50,7 +50,7 @@ A modern, responsive learning dashboard designed for Web Development, Data Struc
 
 1.  **Clone the repository**:
     ```bash
-    git clone https://github.com/yourusername/fetch-ui.git
+    git clone https://github.com/theajthakur/fetch-ui.git
     cd fetch-ui
     ```
 
