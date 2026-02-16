@@ -33,11 +33,11 @@ export function VideoPlayerModal({
                     </button>
                 )}
             </DialogTrigger>
-            <DialogContent className="max-w-4xl border-none bg-black/90 p-0 text-white shadow-none sm:max-w-[80vw]">
-                <DialogHeader className="p-4">
-                    <DialogTitle>{title}</DialogTitle>
+            <DialogContent className="w-full max-w-5xl border-none bg-black/90 p-0 text-white shadow-none sm:max-w-[calc(100vh*1.77)] max-h-[90vh] overflow-hidden flex flex-col items-center justify-center">
+                <DialogHeader className="absolute top-0 left-0 bg-gradient-to-b from-black/80 to-transparent w-full z-10 p-4">
+                    <DialogTitle className="text-sm md:text-lg text-white/90">{title}</DialogTitle>
                 </DialogHeader>
-                <div className="relative aspect-video w-full overflow-hidden rounded-b-lg">
+                <div className="relative aspect-video w-full h-full max-h-[90vh]">
                     <iframe
                         src={videoUrl}
                         className="absolute inset-0 h-full w-full"
