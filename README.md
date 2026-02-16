@@ -1,4 +1,4 @@
-# Fetch Learning Platform
+# TCM Technical Content Manager
 
 A modern, responsive learning dashboard designed for Web Development, Data Structures & Algorithms, and Q&A pathways. Built with Next.js, Shadcn UI, and Tailwind CSS.
 

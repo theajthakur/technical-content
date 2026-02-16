@@ -37,6 +37,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50/50 p-6 dark:bg-zinc-950">
       <div className="mx-auto max-w-5xl space-y-8 text-center">
         <div className="space-y-4">
+          <h2 className="text-xl font-medium text-primary">TCM Technical Content Manager</h2>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             Choose Your Learning Path
           </h1>
