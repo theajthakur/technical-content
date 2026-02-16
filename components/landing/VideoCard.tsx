@@ -17,7 +17,7 @@ export function VideoCard({ video }: VideoCardProps) {
 
     return (
         <Card className="mb-4 overflow-hidden border-l-4 border-l-primary/50 shadow-sm transition-all hover:shadow-md">
-            <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <CardContent className="flex flex-col gap-8 p-4">
                 <div className="flex items-start gap-3 sm:items-center">
                     <div className="mt-1 rounded-full bg-primary/10 p-2 text-primary sm:mt-0">
                         <PlayCircle className="h-6 w-6" />
@@ -34,7 +34,7 @@ export function VideoCard({ video }: VideoCardProps) {
                     </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 items-center gap-2">
                     {sortedResolutions.map((res, index) => (
                         <VideoPlayerModal
                             key={index}
