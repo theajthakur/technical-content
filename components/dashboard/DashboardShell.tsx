@@ -14,6 +14,19 @@ interface DashboardShellProps {
     title: string;
 }
 
+const themeColors: Record<string, string> = {
+    "Web Development": "text-blue-500 bg-blue-500/10 border-blue-500/20",
+    "Data Structures & Algorithms": "text-green-500 bg-green-500/10 border-green-500/20",
+    "Q&A Library": "text-purple-500 bg-purple-500/10 border-purple-500/20",
+};
+
+const accentColors: Record<string, string> = {
+    "Web Development": "text-blue-600 dark:text-blue-400",
+    "Data Structures & Algorithms": "text-green-600 dark:text-green-400",
+    "Q&A Library": "text-purple-600 dark:text-purple-400",
+};
+
+
 export function DashboardShell({ sections, title }: DashboardShellProps) {
     const [activeSectionIndex, setActiveSectionIndex] = useState(0);
 
@@ -68,12 +81,17 @@ export function DashboardShell({ sections, title }: DashboardShellProps) {
                             activeSectionIndex={activeSectionIndex}
                             onSelectSection={setActiveSectionIndex}
                             title={title}
+                            accentColor={accentColors[title] || "text-primary"}
                         />
                     </aside>
 
                     {/* Main Video Feed */}
-                    <main className="flex-1 overflow-y-auto h-[calc(100vh-4rem)] md:h-screen">
-                        <VideoFeed videos={activeSection.videos} title={activeSection.section} />
+                    <main className="flex-1 overflow-y-auto h-[calc(100vh-4rem)] md:h-screen bg-slate-50/50 dark:bg-black">
+                        <VideoFeed
+                            videos={activeSection.videos}
+                            title={activeSection.section}
+                            accentColor={accentColors[title] || "text-primary"}
+                        />
                     </main>
                 </div>
             </div>

@@ -13,6 +13,7 @@ interface SecondarySidebarProps {
     onSelectSection: (index: number) => void;
     className?: string;
     title?: string;
+    accentColor?: string;
 }
 
 export function SecondarySidebar({
@@ -21,32 +22,38 @@ export function SecondarySidebar({
     onSelectSection,
     className,
     title = "Curriculum",
+    accentColor = "text-primary",
 }: SecondarySidebarProps) {
     return (
         <div className={cn("flex h-full flex-col border-r bg-background", className)}>
-            <div className="p-4 border-b">
+            <div className="p-4 border-b bg-muted/10">
                 <h2 className="font-semibold tracking-tight">{title}</h2>
             </div>
-            <ScrollArea className="flex-1">
+            <ScrollArea className="flex-1 overflow-hidden">
                 <div className="p-3">
                     <nav className="space-y-1">
-                        {sections.map((section, index) => (
-                            <Button
-                                key={index}
-                                variant={activeSectionIndex === index ? "secondary" : "ghost"}
-                                className={cn(
-                                    "w-full justify-start text-left font-normal",
-                                    activeSectionIndex === index && "bg-secondary font-medium"
-                                )}
-                                onClick={() => onSelectSection(index)}
-                            >
-                                <BookOpen className="mr-2 h-4 w-4 shrink-0" />
-                                <span className="truncate">{section.section}</span>
-                                <span className="ml-auto text-xs text-muted-foreground">
-                                    {section.videos.length}
-                                </span>
-                            </Button>
-                        ))}
+                        {sections.map((section, index) => {
+                            const isActive = activeSectionIndex === index;
+                            return (
+                                <Button
+                                    key={index}
+                                    variant="ghost"
+                                    className={cn(
+                                        "w-full justify-start text-left font-normal transition-all duration-200",
+                                        isActive
+                                            ? cn("bg-muted font-medium translate-x-1 shadow-sm border-l-2 border-l-current rounded-l-none", accentColor)
+                                            : "hover:bg-muted/50 hover:translate-x-1"
+                                    )}
+                                    onClick={() => onSelectSection(index)}
+                                >
+                                    <BookOpen className={cn("mr-2 h-4 w-4 shrink-0 opacity-70", isActive && "opacity-100")} />
+                                    <span className="truncate">{section.section}</span>
+                                    <span className={cn("ml-auto text-xs text-muted-foreground", isActive && "text-foreground font-semibold")}>
+                                        {section.videos.length}
+                                    </span>
+                                </Button>
+                            )
+                        })}
                     </nav>
                 </div>
             </ScrollArea>

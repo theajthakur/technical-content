@@ -7,41 +7,59 @@ import { VideoContent } from "@/lib/types/content";
 import { VideoPlayerModal } from "./VideoPlayerModal";
 import { Button } from "@/components/ui/button";
 
+import { cn } from "@/lib/utils";
+
 interface VideoCardProps {
     video: VideoContent;
+    accentColor?: string;
 }
 
-export function VideoCard({ video }: VideoCardProps) {
+export function VideoCard({ video, accentColor }: VideoCardProps) {
     // Sort videos by resolution (height) descending to prioritize higher quality
     const sortedResolutions = [...video.videos].sort((a, b) => b.height - a.height);
 
     return (
-        <Card className="mb-4 overflow-hidden border-l-4 border-l-primary/50 shadow-sm transition-all hover:shadow-md">
-            <CardContent className="flex flex-col gap-8 p-4">
-                <div className="flex items-start gap-3 sm:items-center">
-                    <div className="mt-1 rounded-full bg-primary/10 p-2 text-primary sm:mt-0">
+        <Card className="group h-full overflow-hidden border-none shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl bg-card">
+            <div className={cn("h-1 w-full", accentColor?.replace('text-', 'bg-') || "bg-primary")}></div>
+            <CardContent className="flex flex-col gap-6 p-5">
+                <div className="flex items-start gap-4">
+                    <div className={cn(
+                        "mt-1 rounded-full p-3 transition-colors group-hover:bg-accent",
+                        "bg-secondary/50",
+                        accentColor
+                    )}>
                         <PlayCircle className="h-6 w-6" />
                     </div>
-                    <div className="space-y-1">
-                        <h3 className="font-semibold leading-none tracking-tight">
+                    <div className="space-y-2">
+                        <h3 className="font-bold leading-tight tracking-tight text-lg group-hover:text-foreground/90">
                             {video.title}
                         </h3>
                         <div className="flex items-center gap-2">
-                            <Badge variant="secondary" className="font-normal text-xs">
-                                {sortedResolutions.length} Qualitie(s)
-                            </Badge>
+                            {/* Optional: Add tags or duration here if available */}
+                            <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
+                                {sortedResolutions.length} Qualities
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 items-center gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-auto">
                     {sortedResolutions.map((res, index) => (
                         <VideoPlayerModal
                             key={index}
                             videoUrl={res.url}
                             title={`${video.title} (${res.height}p)`}
                             triggerLabel={
-                                <Button variant="outline" size="sm" className="h-8 text-xs">
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    className={cn(
+                                        "h-8 text-xs w-full transition-all hover:bg-transparent border-input",
+                                        "hover:border-current hover:text-current",
+                                        // Only apply color on hover to keep it clean, or always if desired
+                                        `hover:${accentColor}`
+                                    )}
+                                >
                                     {res.height}p
                                 </Button>
                             }
