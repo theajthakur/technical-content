@@ -14,8 +14,8 @@ const PDFS = {
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 async function main() {
-  const connectionString = process.env.SITE_DATABASE_URL;
-  if (!connectionString) throw new Error("SITE_DATABASE_URL is not set.");
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) throw new Error("DATABASE_URL is not set.");
   const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 
   mkdirSync("public/mock", { recursive: true });

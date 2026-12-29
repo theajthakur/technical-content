@@ -3,8 +3,8 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/lib/generated/prisma/client";
 
 function createClient() {
-  const connectionString = process.env.SITE_DATABASE_URL;
-  if (!connectionString) throw new Error("SITE_DATABASE_URL is not set. See .env.example.");
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) throw new Error("DATABASE_URL is not set. See .env.example.");
   return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }
 
