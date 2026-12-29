@@ -1,52 +1,26 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { fontVariables } from "@/lib/fonts";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: {
-    default: "TCM Technical Content Manager",
-    template: "%s | TCM Technical Content Manager",
-  },
-  description: "Your centralized platform for Web Development, Data Structures & Algorithms, and Q&A content.",
-  icons: {
-    icon: "/favicon.ico",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://fetch-ui.vercel.app", // Placeholder URL
-    title: "TCM Technical Content Manager",
-    description: "Master Web Dev, DSA, and more with our curated technical content.",
-    siteName: "TCM Technical Content Manager",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "TCM Technical Content Manager",
-    description: "Master Web Dev, DSA, and more with our curated technical content.",
-  },
+  title: { default: SITE.name, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  openGraph: { type: "website", siteName: SITE.name, title: SITE.name, description: SITE.description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#12382e" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="en" className={fontVariables}>
+      <body className="flex min-h-svh flex-col font-sans antialiased">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" className="flex-1">{children}</main>
       </body>
     </html>
   );

@@ -7,8 +7,26 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand fonts: loaded in lib/fonts.ts */
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-instrument), sans-serif;
+  --font-mono: var(--font-spline), ui-monospace, monospace;
+  /* Brand colours: values in :root below */
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-board: var(--board);
+  --color-board-deep: var(--board-deep);
+  --color-board-line: var(--board-line);
+  --color-chalk: var(--chalk);
+  --color-chalk-soft: var(--chalk-soft);
+  --color-marigold: var(--marigold);
+  --color-marigold-soft: var(--marigold-soft);
+  --color-mint: var(--mint);
+  --color-focus: var(--focus);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,25 +66,44 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --radius: 0.5rem;
+
+  /* Brand palette: a chalkboard, chalk, and one marigold accent. */
+  --ground: #f3f6f5;
+  --surface: #ffffff;
+  --ink: #14211d;
+  --ink-soft: #4c5e57;
+  --line: #d5deda;
+  --line-strong: #82938c;
+  --board: #12382e;
+  --board-deep: #0c2a22;
+  --board-line: #28493f;
+  --chalk: #f4f8f6;
+  --chalk-soft: #bbd3ca;
+  --marigold: #f5b82e;
+  --marigold-soft: #fbe3a6;
+  --mint: #cfe3db;
+  --focus: #d08a00;
+
+  /* shadcn/ui roles, mapped to the palette. */
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--board);
+  --primary-foreground: var(--chalk);
+  --secondary: var(--mint);
+  --secondary-foreground: var(--board);
+  --muted: var(--ground);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--mint);
+  --accent-foreground: var(--board);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--focus);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -123,4 +160,60 @@
   body {
     @apply bg-background text-foreground;
   }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Lesson notes arrive as HTML from the database, so they are styled by element. */
+@utility prose-lesson {
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+  & > * + * { margin-top: 0.9em; }
+  & h2, & h3 { font-weight: 600; font-size: 1.125rem; margin-top: 1.5em; }
+  & ul { list-style: disc; padding-left: 1.4em; }
+  & ol { list-style: decimal; padding-left: 1.4em; }
+  & li + li { margin-top: 0.5em; }
+  & a { text-decoration: underline; color: var(--board); }
+  & img { max-width: 100%; height: auto; }
+  & pre { overflow-x: auto; overflow-wrap: normal; padding: 1rem 1.25rem; border-radius: 0.5rem; background: var(--board); color: var(--chalk); font-size: 0.9rem; }
+  & code { font-family: var(--font-spline), monospace; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+/* Range inputs in the video player: transparent track, large thumb for touch. */
+.player-range {
+  appearance: none;
+  height: 2rem;
+  background: transparent;
+  cursor: pointer;
+}
+.player-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--marigold);
+}
+.player-range::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--marigold);
+}
+.player-range-track::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 40%);
+}
+.player-range-track::-webkit-slider-thumb { margin-top: -0.375rem; }
+.player-range-track::-moz-range-track {
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 40%);
 }

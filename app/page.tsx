@@ -1,72 +1,39 @@
-import Link from "next/link";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Code2, Database, MessageCircleQuestion } from "lucide-react";
+import { CategoryFilter } from "@/components/course/CategoryFilter";
+import { CourseCard } from "@/components/course/CourseCard";
+import { FeaturedCourse } from "@/components/course/FeaturedCourse";
+import { Container } from "@/components/site/Container";
+import { getCourse, listCategories, listCourses } from "@/lib/courses/queries";
 
-const pathways = [
-  {
-    title: "Web Development",
-    description: "Master full-stack web development with modern technologies.",
-    icon: Code2,
-    href: "/web-development",
-    color: "text-blue-500",
-  },
-  {
-    title: "Data Structures & Algorithms",
-    description: "Ace your coding interviews with comprehensive DSA patterns.",
-    icon: Database,
-    href: "/dsa",
-    color: "text-green-500",
-  },
-  {
-    title: "Q&A Library",
-    description: "Explore a vast library of programming questions and answers.",
-    icon: MessageCircleQuestion,
-    href: "/questions",
-    color: "text-purple-500",
-  },
-];
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-export default function Page() {
+const single = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value)?.trim().slice(0, 80) || undefined;
+
+export default async function LibraryPage({ searchParams }: Props) {
+  const params = await searchParams;
+  const query = single(params.q);
+  const category = single(params.category);
+  const browsing = !query && !category;
+
+  const [courses, categories] = await Promise.all([listCourses({ query, category }), listCategories()]);
+  const featured = browsing && courses[0] ? await getCourse(courses[0].slug) : null;
+  const Heading = featured ? "h2" : "h1";
+
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50/50 p-6 dark:bg-zinc-950">
-      <div className="mx-auto max-w-5xl space-y-8 text-center">
-        <div className="space-y-4">
-          <h2 className="text-xl font-medium text-primary">TCM Technical Content Manager</h2>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Choose Your Learning Path
-          </h1>
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            Select a comprehensive curriculum to start your journey. Each pathway
-            is designed to take you from basics to advanced concepts.
-          </p>
+    <Container className="flex flex-col gap-10 py-6 sm:py-8 sm:pb-16">
+      {featured && <FeaturedCourse course={featured} />}
+      <section className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Heading className="font-display text-3xl font-semibold tracking-tight">{query ? `Results for “${query}”` : category ?? "All courses"}</Heading>
+          <CategoryFilter categories={categories} active={category} query={query} />
         </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {pathways.map((pathway) => (
-            <Link key={pathway.title} href={pathway.href} className="group">
-              <Card className="h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-primary/50">
-                <CardHeader>
-                  <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-secondary/50 ${pathway.color} group-hover:bg-secondary transition-colors`}>
-                    <pathway.icon className="h-6 w-6" />
-                  </div>
-                  <CardTitle className="text-xl">{pathway.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-base">
-                    {pathway.description}
-                  </CardDescription>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </div>
+        {courses.length > 0 ? (
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,21rem),1fr))] gap-6">
+            {courses.map((course) => <li key={course.slug}><CourseCard course={course} /></li>)}
+          </ul>
+        ) : (
+          <p className="py-8">{browsing ? "No courses have been added yet." : "No courses match. Try another word, or choose All."}</p>
+        )}
+      </section>
+    </Container>
   );
 }

@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Course {
+  id             BigInt          @id @default(autoincrement())
+  courseSlug     String          @unique @map("course_slug")
+  externalId     String?         @map("external_id")
+  title          String
+  description    String?
+  productType    String?         @map("product_type")
+  category       String?
+  thumbnailUrl   String?         @map("thumbnail_url")
+  playerUrl      String?         @map("player_url")
+  instructor     String?
+  totalSections  Int             @default(0) @map("total_sections")
+  totalUnits     Int             @default(0) @map("total_units")
+  totalVideos    Int             @default(0) @map("total_videos")
+  totalResources Int             @default(0) @map("total_resources")
+  isActive       Boolean         @default(true) @map("is_active")
+  rawData        Json            @default("{}") @map("raw_data")
+  syncedAt       DateTime        @default(now()) @map("synced_at") @db.Timestamptz(6)
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime        @default(now()) @map("updated_at") @db.Timestamptz(6)
+  sections       CourseSection[]
+  units          CourseUnit[]
+
+  @@index([externalId], map: "idx_courses_external_id")
+  @@index([category], map: "idx_courses_category")
+  @@map("courses")
+}
+
+model CourseSection {
+  id          BigInt       @id @default(autoincrement())
+  courseId    BigInt       @map("course_id")
+  externalId  String       @map("external_id")
+  title       String
+  description String?
+  position    Int          @default(0)
+  isLocked    Boolean      @default(false) @map("is_locked")
+  isVisible   Boolean      @default(true) @map("is_visible")
+  rawData     Json         @default("{}") @map("raw_data")
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime     @default(now()) @map("updated_at") @db.Timestamptz(6)
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  units       CourseUnit[]
+
+  @@unique([courseId, externalId])
+  @@index([courseId, position], map: "idx_course_sections_course_pos")
+  @@map("course_sections")
+}
+
+/// The partial index idx_course_units_video_id lives in the SQL migration.
+model CourseUnit {
+  id              BigInt         @id @default(autoincrement())
+  courseId        BigInt         @map("course_id")
+  sectionId       BigInt?        @map("section_id")
+  externalId      String         @map("external_id")
+  title           String
+  unitType        String         @default("unknown") @map("unit_type")
+  description     String?
+  position        Int            @default(0)
+  durationSeconds Int?           @map("duration_seconds")
+  playerUrl       String?        @map("player_url")
+  videoProvider   String?        @map("video_provider")
+  externalVideoId String?        @map("external_video_id")
+  videoUrl        String?        @map("video_url")
+  embedUrl        String?        @map("embed_url")
+  thumbnailUrl    String?        @map("thumbnail_url")
+  contentHtml     String?        @map("content_html")
+  isFreePreview   Boolean        @default(false) @map("is_free_preview")
+  /// Kept for schema parity only. The site is multi-user and never reads it.
+  isCompleted     Boolean        @default(false) @map("is_completed")
+  rawData         Json           @default("{}") @map("raw_data")
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime       @default(now()) @map("updated_at") @db.Timestamptz(6)
+  course          Course         @relation(fields: [courseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  section         CourseSection? @relation(fields: [sectionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  videos          UnitVideo[]
+  resources       UnitResource[]
+
+  @@unique([courseId, externalId])
+  @@index([courseId, position], map: "idx_course_units_course_pos")
+  @@index([sectionId], map: "idx_course_units_section")
+  @@index([unitType], map: "idx_course_units_type")
+  @@map("course_units")
+}
+
+model UnitVideo {
+  id            BigInt     @id @default(autoincrement())
+  unitId        BigInt     @map("unit_id")
+  qualityLabel  String?    @map("quality_label")
+  width         Int?
+  height        Int?
+  url           String
+  format        String?
+  contentType   String?    @map("content_type")
+  bitrateKbps   Int?       @map("bitrate_kbps")
+  fileSizeBytes BigInt?    @map("file_size_bytes")
+  isPrimary     Boolean    @default(false) @map("is_primary")
+  rawData       Json       @default("{}") @map("raw_data")
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  unit          CourseUnit @relation(fields: [unitId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([unitId, url])
+  @@index([unitId], map: "idx_unit_videos_unit")
+  @@map("unit_videos")
+}
+
+model UnitResource {
+  id             BigInt     @id @default(autoincrement())
+  unitId         BigInt     @map("unit_id")
+  resourceType   String     @default("other") @map("resource_type")
+  title          String?
+  url            String
+  fileName       String?    @map("file_name")
+  mimeType       String?    @map("mime_type")
+  fileSizeBytes  BigInt?    @map("file_size_bytes")
+  isDownloadable Boolean    @default(false) @map("is_downloadable")
+  rawData        Json       @default("{}") @map("raw_data")
+  createdAt      DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  unit           CourseUnit @relation(fields: [unitId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([unitId, url])
+  @@index([unitId], map: "idx_unit_resources_unit")
+  @@index([resourceType], map: "idx_unit_resources_type")
+  @@map("unit_resources")
+}
+
+model SyncRun {
+  id              BigInt    @id @default(autoincrement())
+  startedAt       DateTime  @default(now()) @map("started_at") @db.Timestamptz(6)
+  finishedAt      DateTime? @map("finished_at") @db.Timestamptz(6)
+  status          String    @default("running")
+  coursesFound    Int       @default(0) @map("courses_found")
+  coursesSynced   Int       @default(0) @map("courses_synced")
+  sectionsSynced  Int       @default(0) @map("sections_synced")
+  unitsSynced     Int       @default(0) @map("units_synced")
+  videosSynced    Int       @default(0) @map("videos_synced")
+  resourcesSynced Int       @default(0) @map("resources_synced")
+  errorMessage    String?   @map("error_message")
+  metadata        Json      @default("{}")
+
+  @@map("sync_runs")
+}
