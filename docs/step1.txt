@@ -1,0 +1,10 @@
+https://www.apnacollege.in/api/learner/products
+gives COURSES
+then each course have diff link like https://www.apnacollege.in/path-player?courseid=aptitude-qs-library
+later redirect to https://www.apnacollege.in/path-player?courseid=aptitude-qs-library&unit=66bf310fa424f71fbc059477Unit
+where there is video listed
+
+then there calls
+data=fetch(https://www.apnacollege.in/api/course/aptitude-qs-library?contents&path-player)
+
+data.objects contain all lectures

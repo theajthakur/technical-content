@@ -1,0 +1,82 @@
+Request URL
+https://www.apnacollege.in/api/learner/products
+Request method
+POST
+Status code
+200 OK
+Remote address
+[2606:4700:7::205]:443
+Referrer policy
+strict-origin-when-cross-origin
+cache-control
+max-age=0, no-cache, no-store, must-revalidate
+cf-cache-status
+DYNAMIC
+cf-ray
+a717e72fcb299a7d-NAG
+content-encoding
+gzip
+content-type
+application/json
+date
+Tue, 29 Dec 2026 09:50:53 GMT
+expires
+Wed, 11 Jan 1984 05:00:00 GMT
+pragma
+no-cache
+server
+cloudflare
+set-cookie
+lw_tokens=%7B%22access_token%22%3A%22bkBtxU25TmwZBX65RbtBjDyQxiMDef0PhFbvKFdR%22%2C%22token_type%22%3A%22Bearer%22%2C%22expires_in%22%3A604800%2C%22refresh_token%22%3A%22F1iGig35TtjZAitSPrR60u5ToUQWS7M9EAC7GfaS%22%7D; path=/; expires=Tue, 05-Jan-2027 09:50:53 UTC; secure; SameSite=Lax
+set-cookie
+slim_session=kWeFaMxLQqZjLyhd8ufAc75zjgJ1O1dCoEhHikOY; path=/; expires=Thu, 31-Dec-2026 21:50:53 UTC; secure; HttpOnly; SameSite=Lax
+strict-transport-security
+max-age=31536000; includeSubDomains
+vary
+Accept-Encoding
+x-robots-tag
+noindex, nofollow
+:authority
+www.apnacollege.in
+:method
+POST
+:path
+/api/learner/products
+:scheme
+https
+accept
+application/json
+accept-encoding
+gzip, deflate, br, zstd
+accept-language
+en-US,en;q=0.9
+content-length
+565
+content-type
+application/json
+cookie
+_ga=GA1.1.175780673.1796387326; _ga_YSYHHN4JMV=GS2.1.s1796399743$o2$g0$t1796399743$j60$l0$h0; __cf_bm=Fxo7hdUXnb1d67pgZadrWi0a6esVdg6wPXKd9cD1.zY-1798537464.1421168-1.0.1.1-lbbYmneAgcHGfHRaW5Ow6WPiL8vyT52v6jMwMMFFBHvAQv5m6iLCJJUVBIDpw4.KiIxExLCQeBEDjwuEcFmf596mPRmC7jU3wCrqIUB6__TSE7yFuE21g.4Ybg71SQZU; _cfuvid=alBsHeCtIZRRdYRZNK6_F6TdnKxFsIusyYInjWF7J_k-1798537464.1421168-1.0.1.1-ZmlVU_yzKuXyW_YmKkHSIcaSjeJPIqArdyt8EsHG5J0; _fw_crm_v=2f9446c4-f9a5-4660-a6c5-9baad1047056; _clck=1mw9822%5E2%5Egce%5E0%5E2529; lw_tokens=%7B%22access_token%22%3A%22bkBtxU25TmwZBX65RbtBjDyQxiMDef0PhFbvKFdR%22%2C%22token_type%22%3A%22Bearer%22%2C%22expires_in%22%3A604800%2C%22refresh_token%22%3A%22F1iGig35TtjZAitSPrR60u5ToUQWS7M9EAC7GfaS%22%7D; slim_session=kWeFaMxLQqZjLyhd8ufAc75zjgJ1O1dCoEhHikOY; _ga_VPHPY6NJ60=GS2.1.s1798537466$o1$g1$t1798537826$j58$l0$h0; first_session=%7B%22visits%22%3A3%2C%22start%22%3A1798537465427%2C%22last_visit%22%3A1798537828022%2C%22url%22%3A%22https%3A%2F%2Fwww.apnacollege.in%2F%22%2C%22path%22%3A%22%2F%22%2C%22referrer%22%3A%22https%3A%2F%2Fwww.google.com%2F%22%2C%22referrer_info%22%3A%7B%22host%22%3A%22www.google.com%22%2C%22path%22%3A%22%2F%22%2C%22protocol%22%3A%22https%3A%22%2C%22port%22%3A80%2C%22search%22%3A%22%22%2C%22query%22%3A%7B%7D%7D%2C%22search%22%3A%7B%22engine%22%3A%22Google%22%2C%22terms%22%3Anull%7D%2C%22prev_visit%22%3A1798537490022%2C%22time_since_last_visit%22%3A338000%2C%22version%22%3A0.4%7D; _clsk=idou39%5E1798537828046%5E3%5E1%5Es.clarity.ms%2Fcollect; _gcl_au=1.1.1910327612.1798537467.1679540612.1798537478.1798537848; _ga_Y246J8EW3H=GS2.1.s1798537467$o1$g1$t1798537848$j37$l0$h2027586238
+csrf-token
+5a72bdf5ce5857debabe618a30887a62731d7cc0686c1bd25f8408eff9736d4c
+origin
+https://www.apnacollege.in
+priority
+u=1, i
+referer
+https://www.apnacollege.in/start
+sec-ch-ua
+"Google Chrome";v="159", "Not/A)Brand";v="8", "Chromium";v="159"
+sec-ch-ua-mobile
+?0
+sec-ch-ua-platform
+"Windows"
+sec-fetch-dest
+empty
+sec-fetch-mode
+cors
+sec-fetch-site
+same-origin
+token
+bkBtxU25TmwZBX65RbtBjDyQxiMDef0PhFbvKFdR
+user-agent
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36

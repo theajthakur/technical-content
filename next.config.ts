@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The earlier JSON-based pages and data stay in the repo but are not served.
+  // Old links from the earlier dashboard lead to the library.
   async redirects() {
-    return ["/dsa", "/questions", "/web-development", "/content/:path*"].map((source) => ({
+    return ["/dsa", "/questions", "/web-development"].map((source) => ({
       source,
       destination: "/",
       permanent: false,
